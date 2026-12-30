@@ -180,7 +180,7 @@ $(function () {
     }, {threshold});
     document.querySelectorAll(selector).forEach((el) => io.observe(el));
   };
-  once(".motion, .touch-wrap", (el) => el.classList.add("active"), 0.1);
+  once(".motion", (el) => el.classList.add("active"), 0.1);
   if (!reduce) {
     once(".num[data-num]", (el) => {
       const count = {v: 0};

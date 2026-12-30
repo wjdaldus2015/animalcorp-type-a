@@ -193,8 +193,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .cercle.active .card {transform: scale(1.05);}
 .cercle.active .txt-box, .main-touch .card:focus-visible .txt-box {opacity: 1;}
 .cercle.active .txt-box > *, .main-touch .card:focus-visible .txt-box > * {opacity: 1; transform: none;}
-.main-touch .lines {position: absolute; left: -320rem; right: 0; bottom: 60rem; z-index: -1; clip-path: inset(-50% 100% -50% 0); transition: clip-path 3s ease-out;}
-.touch-wrap.active .lines {clip-path: inset(-50% 0 -50% 0);}
+.main-touch .lines {position: absolute; left: -320rem; right: 0; bottom: 80rem; z-index: -1; height: 456rem;}
 .main-touch .lines img {width: 100%; max-width: none;}
 
 /* ---------- 숫자로 보는 ---------- */
@@ -399,6 +398,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .pointer {display: none;}
 
   .touch-wrap {height: auto; min-height: 0; padding: var(--sec) 0;}
+  .main-touch .lines {left: 0; right: auto; bottom: 0; width: 300vw; height: 18vw;}
   .main-touch .title {padding: 0 var(--in);}
   .cercle-in {position: static; display: flex; gap: 20rem; width: auto; height: auto; padding: 0 var(--in); border-radius: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--in); scrollbar-width: none;}
   .cercle-in::-webkit-scrollbar {display: none;}
