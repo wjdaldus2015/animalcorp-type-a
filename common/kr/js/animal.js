@@ -11,14 +11,19 @@ $(function () {
   const $nav = $(".nav");
   const $gnb = $nav.find("> ul > li");
 
+  const syncExpanded = () => $gnb.each(function () {
+    $(this).children(".btn-dep1").attr("aria-expanded", $(this).is(".on, .open"));
+  });
   $gnb.on("mouseenter focusin", function () {
     if (!isPc()) return;
     $nav.addClass("on");
     $(this).addClass("on").siblings().removeClass("on");
+    syncExpanded();
   });
   const closeGnb = () => {
     $nav.removeClass("on");
     $gnb.removeClass("on");
+    syncExpanded();
   };
   $(".header").on("mouseleave", closeGnb);
   $nav.on("focusout", (e) => {
@@ -29,13 +34,28 @@ $(function () {
     $body.toggleClass("menu-open", open);
     $(".btn-m").attr("aria-expanded", open).find(".blind").text(open ? "전체메뉴 닫기" : "전체메뉴 열기");
     if (!open) $gnb.removeClass("open");
+    syncExpanded();
   };
   $(".btn-m").on("click", () => toggleMenu(!$body.hasClass("menu-open")));
+  /* 터치 기기의 PC 메뉴 : 첫 터치는 하위 메뉴 열기, 두 번째 터치는 이동 */
+  let touchFirst = false;
+  $(".btn-dep1").on("touchstart", function () {
+    touchFirst = isPc() && !$(this).parent().hasClass("on");
+  });
   $(".btn-dep1").on("click", function (e) {
-    if (isPc()) return;
+    if (isPc()) {
+      if (touchFirst) e.preventDefault();
+      touchFirst = false;
+      return;
+    }
     e.preventDefault();
     $(this).parent().toggleClass("open").siblings().removeClass("open");
+    syncExpanded();
   });
+  $(document).on("touchstart", (e) => {
+    if (isPc() && !$(e.target).closest(".header").length) closeGnb();
+  });
+  syncExpanded();
   $(document).on("keydown", (e) => {
     if (e.key !== "Escape") return;
     closeGnb();
@@ -49,6 +69,12 @@ $(function () {
     $(".header").toggleClass("down", y > lastY && y > 200);
     if (y > lastY) closeGnb();
     lastY = y;
+  });
+
+  /* [ 탭 선택 표시 ] */
+  const activeTab = ($btn) => $btn.addClass("active").attr("aria-pressed", true).siblings().removeClass("active").attr("aria-pressed", false);
+  $(".tabs .active").each(function () {
+    activeTab($(this));
   });
 
   /* [ 자동재생 버튼 ] */
@@ -106,7 +132,7 @@ $(function () {
     });
   });
   $(".main-practice .tabs button").on("click", function () {
-    $(this).addClass("active").siblings().removeClass("active");
+    activeTab($(this));
     $(".main-practice .slider").removeClass("active").eq($(this).index()).addClass("active");
     $("#moreLink").attr("href", $(this).data("url")).find("span").text($(this).data("text"));
   });
@@ -125,7 +151,8 @@ $(function () {
     breakpoints: {1025: {spaceBetween: 48}},
     on: {
       slideChange(sw) {
-        const $tab = $miracleTabs.removeClass("active").eq(sw.realIndex).addClass("active");
+        const $tab = $miracleTabs.eq(sw.realIndex);
+        activeTab($tab);
         const wrap = $tab.parent()[0];
         $miracle.find(".current").text(pad(sw.realIndex + 1));
         if (!isPc()) wrap.scrollTo({left: $tab[0].offsetLeft - wrap.offsetLeft - 16, behavior: "smooth"});
@@ -177,7 +204,7 @@ $(function () {
 
   /* [ 지부 시설 ] */
   $(".main-branch .tabs button").on("click", function () {
-    $(this).addClass("active").siblings().removeClass("active");
+    activeTab($(this));
     $(".branch-box .box").removeClass("active").eq($(this).index()).addClass("active");
   });
 

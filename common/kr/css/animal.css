@@ -1,4 +1,9 @@
 @charset "UTF-8";
+
+@font-face {font-family: "Pretendard-Medium"; src: url(../font/Pretendard-Medium.woff) format("woff"); font-weight: 500; font-display: swap;}
+@font-face {font-family: "Pretendard-SemiBold"; src: url(../font/Pretendard-SemiBold.woff) format("woff"); font-weight: 600; font-display: swap;}
+@font-face {font-family: "Pretendard-Bold"; src: url(../font/Pretendard-Bold.woff) format("woff"); font-weight: 700; font-display: swap;}
+
 /* 한국 동물보육원 연합회 메인
    PC : 1920 기준 1rem ≒ 1px / 1024 이하 : 1rem = 1px */
 
@@ -292,7 +297,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .quick-menu .btn-top {border: 1px solid var(--line); background: #fff; color: var(--black);}
 
 /* ---------- hover ---------- */
-@media (hover: hover) and (min-width: 1025px) {
+@media (min-width: 1025px) {
   .nav > ul > li.on::before {height: calc(var(--header) + 420rem); opacity: 1;}
   .nav > ul > li.on .btn-dep1 {color: #fff;}
   .nav.on .btn-dep1 {padding: 0 58rem;}
@@ -300,6 +305,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .nav.on .dep2 {opacity: 1; visibility: visible; color: var(--black); transition: opacity .3s ease .1s, visibility 0s, color .3s;}
   .nav.on .dep2 .btn-dep3 {color: var(--gray);}
   .nav > ul > li.on .dep2, .nav > ul > li.on .dep2 .btn-dep3 {color: #fff;}
+}
+
+@media (hover: hover) and (min-width: 1025px) {
   .nav > ul > li:hover .btn-dep1::before {width: 100%;}
 
   .main-touch .card:hover {transform: scale(1.05);}
@@ -330,8 +338,15 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .sns a:nth-child(1):hover .ico {filter: brightness(0);}
 }
 
+/* ---------- 1025 ~ 1439 : 메뉴가 열려도 폭 유지 ---------- */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .nav .btn-dep1, .nav.on .btn-dep1 {padding: 0 40rem;}
+}
+
 /* ---------- 1240 이하 ---------- */
 @media (max-width: 1240px) {
+  .right-wrap .btn-report {display: none;}
+
   .cercle-in {left: calc(50% - 150vw); width: 300vw; height: 300vw;}
   .main-touch .card {width: 24vw; transform: scale(1.05);}
   .main-touch .card .txt-box, .main-touch .card .txt-box > * {opacity: 1; transform: none;}
@@ -396,7 +411,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .main-practice {padding-top: var(--sec);}
   .main-miracle {padding-bottom: 0;}
   .main-miracle .tabs-head {display: block;}
-  .main-miracle .tabs-head .controls {display: none;}
+  .main-miracle .tabs-head .controls {justify-content: flex-end; margin-top: 16rem;}
+  .main-miracle .controls > button:not(.play-stop) {display: none;}
+  .main-miracle .play-stop {width: 40rem; height: 40rem;}
   .main-miracle .tabs {flex-wrap: nowrap; margin: 0 calc(var(--in) * -1); padding: 0 var(--in); overflow-x: auto; scrollbar-width: none;}
   .main-miracle .tabs::-webkit-scrollbar {display: none;}
   .main-miracle .img {height: auto; margin-bottom: 20rem;}
