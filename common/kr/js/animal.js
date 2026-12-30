@@ -144,23 +144,35 @@ $(function () {
 
   /* [ 함께하는 방법 : 스크롤에 따라 카드가 원을 그리며 회전 ] */
   const $cercle = $(".cercle").first().addClass("active").end();
-  const STEP = 15;
-  gsap.matchMedia().add("(min-width: 1025px)", () => {
-    gsap.to(".cercle-in", {
-      rotation: -STEP * ($cercle.length - 1),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".main-touch",
-        start: "top top",
-        end: "+=300%",
-        pin: true,
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          $cercle.removeClass("active").eq(Math.round(self.progress * ($cercle.length - 1))).addClass("active");
-        },
+  const LAST = $cercle.length - 1;
+  const touchMedia = gsap.matchMedia();
+  touchMedia.add("(min-width: 769px)", () => {
+    ScrollTrigger.create({
+      trigger: ".touch-wrap",
+      start: "top top",
+      end: "bottom+=300% bottom",
+      pin: true,
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        const progress = Math.max(0, (self.progress - 0.1) / 0.9);
+        gsap.to(".cercle-in", {rotation: -15 * LAST * progress, duration: 0.5, overwrite: true});
+        $cercle.removeClass("active").eq(Math.round(progress * LAST)).addClass("active");
       },
     });
+    return () => {
+      gsap.killTweensOf(".cercle-in");
+      gsap.set(".cercle-in", {clearProps: "transform"});
+    };
+  });
+  touchMedia.add("(max-width: 768px)", () => {
+    const touchSwiper = new Swiper(".cercle-box", {
+      slidesPerView: 1.3,
+      centeredSlides: true,
+      spaceBetween: 30,
+      speed: 1000,
+      breakpoints: {440: {slidesPerView: 2.5, spaceBetween: 50}},
+    });
+    return () => touchSwiper.destroy(true, true);
   });
 
   /* [ 지부 시설 ] */

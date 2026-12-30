@@ -175,7 +175,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .touch-wrap {position: relative; display: flex; flex-direction: column; height: 100vh; min-height: 640px;}
 .main-touch .title {padding-top: 9vh; text-align: center;}
 .main-touch .main-desc {margin-bottom: 4vh;}
-.cercle-box {position: relative; flex: 1;}
+.cercle-box {position: relative; flex: 1; width: 100%; overflow: visible;}
 .cercle-in {position: absolute; left: calc(50% - 100vw); top: 0; width: 200vw; height: 200vw; border-radius: 50%; will-change: transform;}
 .cercle {position: absolute; inset: 0; pointer-events: none;}
 .cercle:nth-child(2) {transform: rotate(15deg);}
@@ -330,6 +330,14 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .sns a:nth-child(1):hover .ico {filter: brightness(0);}
 }
 
+/* ---------- 1240 이하 ---------- */
+@media (max-width: 1240px) {
+  .cercle-in {left: calc(50% - 150vw); width: 300vw; height: 300vw;}
+  .main-touch .card {width: 24vw; transform: scale(1.05);}
+  .main-touch .card .txt-box, .main-touch .card .txt-box > * {opacity: 1; transform: none;}
+  .main-touch .lines {left: -200px; bottom: 50px; height: 285px;}
+}
+
 /* ---------- 1024 이하 ---------- */
 @media (max-width: 1024px) {
   :root {--in: 32rem; --header: 68rem; --sec: 120rem; --p1: 17rem; --p2: 16rem; --p3: 14rem;}
@@ -397,18 +405,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .main-miracle .subj {font-size: 23rem;}
   .pointer {display: none;}
 
-  .touch-wrap {height: auto; min-height: 0; padding: var(--sec) 0;}
-  .main-touch .lines {left: 0; right: auto; bottom: 0; width: 300vw; height: 18vw;}
-  .main-touch .title {padding: 0 var(--in);}
-  .cercle-in {position: static; display: flex; gap: 20rem; width: auto; height: auto; padding: 0 var(--in); border-radius: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--in); scrollbar-width: none;}
-  .cercle-in::-webkit-scrollbar {display: none;}
-  .cercle {position: static; flex: 0 0 280rem; scroll-snap-align: start;}
-  .cercle-in .cercle:nth-child(n) {transform: none;}
-  .main-touch .card, .cercle.active .card {width: 100%; margin: 0; border-radius: 24rem; transform: none;}
-  .main-touch .card .txt-box {opacity: 1; justify-content: flex-end; padding-bottom: 28rem; background: linear-gradient(transparent 25%, rgba(0,30,54,.88));}
-  .main-touch .card .txt-box > * {opacity: 1; transform: none;}
-  .main-touch .card .tit {font-size: 24rem;}
-  .main-touch .card .desc {margin: 8rem 0 14rem;}
+  .main-touch .title {padding-inline: var(--in);}
+  .main-touch .card .tit {font-size: 20rem;}
+  .main-touch .card .desc {margin: 10rem 0 30rem;}
 
   .main-record {min-height: 0; padding: 100rem 0;}
   .main-record ul, .main-partner ul {grid-template-columns: 1fr 1fr; gap: 16rem;}
@@ -440,6 +439,23 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .quick-menu .btn-top {border: 0;}
 }
 
+/* ---------- 768 이하 ---------- */
+@media (max-width: 768px) {
+  .main-touch {padding: var(--sec) 0;}
+  .touch-wrap {height: auto; min-height: 0;}
+  .main-touch .title {padding-top: 0;}
+  .cercle-in {position: relative; left: auto; width: 100%; height: auto; border-radius: 0;}
+  .cercle {position: relative; inset: auto; height: auto;}
+  .cercle-in .cercle:nth-child(n) {transform: none;}
+  .main-touch .card, .cercle.active .card {width: 100%; margin: 0; border-radius: 0; transform: none;}
+  .main-touch .card .img img {border-radius: 20rem;}
+  .main-touch .card .txt-box {position: static; margin-top: 20rem; padding: 0; background: none; color: var(--black);}
+  .main-touch .card .tit {font-size: 16rem;}
+  .main-touch .card .desc {font-size: 14rem;}
+  .main-touch .card .view {font-size: 14rem;}
+  .main-touch .lines {left: 0; right: auto; bottom: 0; width: 300vw; height: 18vw;}
+}
+
 /* ---------- 600 이하 ---------- */
 @media (max-width: 600px) {
   :root {--in: 16rem; --header: 60rem; --sec: 96rem; --p1: 16rem; --p2: 15rem;}
@@ -467,7 +483,6 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
   .tabs {gap: 8rem;}
   .tabs button {height: 44rem; padding: 0 18rem;}
   .main-miracle .swiper-slide {width: 264rem;}
-  .cercle {flex-basis: 240rem;}
   .main-record .item {aspect-ratio: 1; padding: 8rem; border-radius: 20rem;}
   .main-record .item .ico {width: 34rem; height: 34rem; margin-bottom: 8rem;}
   .main-record .tit {font-size: 14rem;}
