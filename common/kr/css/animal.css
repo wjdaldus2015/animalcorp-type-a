@@ -217,7 +217,7 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .main-partner ul {display: grid; grid-template-columns: repeat(4, 1fr); gap: 24rem; margin: 80rem 0 130rem;}
 .main-partner li:nth-child(even) {transform: translateY(40rem);}
 .main-partner .item {display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 322rem; padding: 28rem 12rem; border-radius: 24rem; background: var(--bg); text-align: center;}
-.main-partner .emblem {width: 72rem;}
+.main-partner .emblem {width: 76rem;}
 .main-partner .tit .ico:last-child {transform: scaleX(-1);}
 .main-partner .tit {display: flex; align-items: center; gap: 4rem; margin-top: 18rem; font-family: "Pretendard-Bold"; font-size: max(23rem, 16px); letter-spacing: -.02em;}
 .main-partner .no {font-size: var(--p3); color: var(--key);}
@@ -275,13 +275,11 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .footer .copy {font-size: var(--p3); color: #555;}
 .sns {display: flex; gap: 10rem;}
 .sns a {display: grid; place-items: center; width: 56rem; height: 56rem; border-radius: 50%; background: var(--bg); font-size: var(--p1); transition: background .3s, color .3s;}
-.sns b {font-size: max(14rem, 12px);}
 
 /* ---------- quick menu ---------- */
 .quick-menu {position: fixed; right: 24rem; bottom: 40rem; z-index: 1000; display: grid; gap: 12rem;}
 .quick-menu a {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6rem; width: max(80rem, 66px); height: max(80rem, 66px); border-radius: 16rem; background: var(--black); color: #fff; font-family: "Pretendard-SemiBold"; font-size: max(14rem, 12px); line-height: 1.2; transition: background .3s;}
 .quick-menu .ico {width: 22px; height: 22px;}
-.quick-menu .call .ico, .main-quick li:nth-child(n+3) .ico {filter: brightness(0) invert(1);}
 .quick-menu .call {background: var(--key);}
 .quick-menu .btn-top {border: 1px solid var(--line); background: #fff; color: var(--black);}
 
