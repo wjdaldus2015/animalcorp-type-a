@@ -152,8 +152,8 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 .main-miracle .swiper {overflow: visible;}
 .main-miracle .swiper-slide {width: 300rem; transition: transform .5s;}
 .main-miracle .swiper-slide > a {display: block;}
-.main-miracle .img {display: flex; align-items: flex-end; height: 400rem; margin-bottom: 40rem; transform-origin: left bottom; transition: transform .5s;}
-.main-miracle .img img {width: 100%; aspect-ratio: 1; border-radius: 24rem; object-fit: cover;}
+.main-miracle .img {display: flex; align-items: flex-end; height: 400rem; margin-bottom: 40rem; transform-origin: left bottom; transition: transform .5s; pointer-events: none;}
+.main-miracle .img img {width: 100%; pointer-events: auto; aspect-ratio: 1; border-radius: 24rem; object-fit: cover;}
 .main-miracle .txt-box {position: relative;}
 .main-miracle .before-subj {font-family: "Pretendard-SemiBold"; font-size: 24rem; color: #767676; transition: opacity .4s;}
 .main-miracle .box {position: absolute; left: 0; top: -8rem; width: 390rem; opacity: 0; transform: translateY(20rem); transition: opacity .3s, transform .3s;}
@@ -441,6 +441,9 @@ a:focus-visible, button:focus-visible {outline: 3px solid #4BA3E3; outline-offse
 
 /* ---------- 768 이하 ---------- */
 @media (max-width: 768px) {
+  .main-contact dl {gap: 8rem; padding: 0 16rem;}
+  .main-contact dd {font-size: 16rem;}
+
   .main-touch {padding: var(--sec) 0;}
   .touch-wrap {height: auto; min-height: 0;}
   .main-touch .title {padding-top: 0;}
